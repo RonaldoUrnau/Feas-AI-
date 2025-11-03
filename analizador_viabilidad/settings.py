@@ -20,15 +20,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Cargar variables de entorno desde la raíz del proyecto
 load_dotenv(os.path.join(BASE_DIR, '.env'))
 
-# Configurar API key de Gemini
-os.environ.setdefault("GEMINI_API_KEY", "AIzaSyDFVKV4YggegNuQlUdbbFOkDArS6SUKd6U")
+# API keys se cargan desde .env o variables de entorno
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-atbjx#+11rr^a1r0z*v^4d0tsi0)fz9bcifh4r6b#zh4snv*q9"
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-atbjx#+11rr^a1r0z*v^4d0tsi0)fz9bcifh4r6b#zh4snv*q9')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
